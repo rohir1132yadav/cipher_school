@@ -1,0 +1,124 @@
+@import '../variables';
+
+.assignment-list {
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $text-color;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+}
+
+// Assignment card
+.assignment-card {
+  background-color: $bg-color;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  @include card-shadow;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid $border-color;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  &__difficulty {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+
+    &--easy {
+      background-color: $success-color;
+      color: white;
+    }
+
+    &--medium {
+      background-color: $warning-color;
+      color: white;
+    }
+
+    &--hard {
+      background-color: $error-color;
+      color: white;
+    }
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-color;
+    margin-bottom: 0.75rem;
+  }
+
+  &__description {
+    color: $text-light;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  &__button {
+    @include button-base;
+    background-color: $primary-color;
+    color: white;
+    width: 100%;
+    text-align: center;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+
+    &:disabled {
+      background-color: $secondary-color;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Tablet and up
+@media (min-width: $tablet) {
+  .assignment-list {
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    &__title {
+      font-size: 2.5rem;
+    }
+  }
+
+  .assignment-card {
+    padding: 2rem;
+
+    &__title {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+// Desktop and up
+@media (min-width: $desktop) {
+  .assignment-list {
+    &__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

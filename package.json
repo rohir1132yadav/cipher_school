@@ -1,0 +1,21 @@
+{
+  "name": "ciphersqlstudio",
+  "version": "1.0.0",
+  "description": "A browser-based SQL learning platform",
+  "scripts": {
+    "install-client": "cd client && npm install",
+    "install-server": "cd server && npm install",
+    "install-all": "npm run install-server && npm run install-client",
+    "dev": "concurrently \"npm run dev-server\" \"npm run dev-client\"",
+    "dev-server": "cd server && npm run dev",
+    "dev-client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  },
+  "keywords": ["sql", "learning", "react", "nodejs"],
+  "author": "",
+  "license": "MIT"
+}
